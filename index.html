@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pre-generated Chatbot — Detailed Listed Responses</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#7c3aed;
+      --you:#0ea5a4;
+      --bot:#60a5fa;
+      --panel:#0b1522;
+    }
+    *{box-sizing:border-box;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;line-height:1.35}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(180deg,#071025 0%, #051022 100%);
+      color:#e6eef8;
+      padding:24px;
+    }
+
+    /* Centered Login Card */
+    #loginCard{
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;
+      padding:32px;
+      border:1px solid rgba(255,255,255,0.04);
+      box-shadow:0 10px 30px rgba(2,6,23,0.7);
+      width:100%;
+      max-width:420px;
+    }
+    #loginCard h1{margin:0;font-size:24px;}
+    #loginCard input{
+      width:100%;
+      padding:10px;
+      border-radius:8px;
+      border:1px solid rgba(255,255,255,0.08);
+      background:transparent;
+      color:inherit;
+      outline:none;
+    }
+    #loginCard button{
+      width:100%;
+      background:linear-gradient(180deg,var(--accent),#4f46e5);
+      border:none;
+      color:white;
+      padding:10px 14px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:600;
+      box-shadow:0 8px 22px rgba(79,70,229,0.16);
+    }
+    #loginCard p{color:var(--muted);font-size:13px;margin:0;}
+
+    /* Chat UI */
+    .chat-card{
+      display:none;
+      width:100%;
+      max-width:820px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;
+      box-shadow:0 10px 30px rgba(2,6,23,0.7);
+      overflow:hidden;
+      display:grid;
+      grid-template-rows:auto 1fr auto;
+      border:1px solid rgba(255,255,255,0.04);
+    }
+
+    .header{
+      padding:18px 20px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      border-bottom:1px solid rgba(255,255,255,0.03);
+      background:linear-gradient(90deg, rgba(11,21,34,0.6), rgba(8,14,24,0.3));
+    }
+    .brand-dot{
+      width:12px;height:12px;border-radius:50%;
+      background:linear-gradient(135deg,var(--accent),#06b6d4);
+      box-shadow:0 6px 18px rgba(124,58,237,0.18);
+    }
+    .title{font-weight:700;font-size:15px;}
+    .subtitle{color:var(--muted);font-size:13px;margin-left:8px;}
+
+    .messages{
+      padding:18px;
+      overflow:auto;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      min-height:320px;
+      max-height:60vh;
+      background:linear-gradient(180deg, rgba(255,255,255,0.002), transparent);
+    }
+
+    .msg{
+      max-width:82%;
+      padding:12px 14px;
+      border-radius:12px;
+      line-height:1.45;
+      word-break:break-word;
+      box-shadow:0 6px 18px rgba(2,6,23,0.45);
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+    }
+    .msg.user{
+      margin-left:auto;
+      background:linear-gradient(90deg, rgba(14,165,164,0.06), rgba(14,165,164,0.03));
+      border:1px solid rgba(14,165,164,0.10);
+      color:var(--you);
+      text-align:right;
+    }
+    .msg.bot{
+      margin-right:auto;
+      background:linear-gradient(90deg, rgba(96,165,250,0.05), rgba(96,165,250,0.02));
+      border:1px solid rgba(96,165,250,0.07);
+      color:var(--bot);
+      text-align:left;
+    }
+
+    .meta{
+      font-size:12px;color:var(--muted);margin-top:6px;
+    }
+
+    .composer{
+      padding:14px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      border-top:1px solid rgba(255,255,255,0.03);
+      background:linear-gradient(180deg, rgba(255,255,255,0.005), transparent);
+    }
+    textarea#input{
+      resize:none;
+      min-height:46px;
+      max-height:140px;
+      border-radius:8px;
+      padding:10px 12px;
+      border:1px solid rgba(255,255,255,0.04);
+      background:transparent;
+      color:inherit;
+      width:100%;
+      font-size:14px;
+      outline:none;
+    }
+    button#send{
+      background:linear-gradient(180deg,var(--accent), #4f46e5);
+      border:none;
+      color:white;
+      padding:10px 14px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:600;
+      box-shadow:0 8px 22px rgba(79,70,229,0.16);
+    }
+
+    .hint{font-size:12px;color:var(--muted);padding:8px 18px 0 18px;}
+
+    /* Popup Modal */
+    .modal-bg{
+      display:none;
+      position:fixed;
+      top:0;left:0;right:0;bottom:0;
+      background:rgba(0,0,0,0.6);
+      justify-content:center;
+      align-items:center;
+      z-index:1000;
+    }
+    .modal{
+      background:#0f1a28;
+      border:1px solid rgba(255,255,255,0.06);
+      border-radius:12px;
+      padding:20px;
+      max-width:520px;
+      width:92%;
+      color:#e6eef8;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.6);
+    }
+    .modal h2{margin:0 0 4px;font-size:18px;}
+    .modal textarea{
+      resize:vertical;
+      min-height:80px;
+      padding:10px;
+      border-radius:8px;
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.08);
+      color:inherit;
+      font-size:14px;
+      outline:none;
+    }
+    /* nice ordered list spacing inside bot messages */
+    .msg.bot ol{padding-left:18px;margin:6px 0;}
+    .msg.bot li{margin:8px 0;}
+
+    @media (max-width:560px){
+      #loginCard{width:92%;padding:20px;}
+      .modal{width:94%;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mock Login (Front & Center) -->
+  <div id="loginCard" role="dialog" aria-label="Mock login">
+    <h1>Login</h1>
+    <input id="username" type="text" placeholder="Username" autocomplete="username" />
+    <input id="password" type="password" placeholder="Password" autocomplete="current-password" />
+    <button id="loginBtn">Login</button>
+    <p>Mock login — no real authentication. This just starts the flow.</p>
+  </div>
+
+  <!-- Health Info Popup (appears after login) -->
+  <div class="modal-bg" id="healthModal" role="dialog" aria-modal="true" aria-label="Health information">
+    <div class="modal">
+      <h2>Before we start...</h2>
+      <p>Are there any notable health concerns, allergies, or anything that should be considered? (e.g. "peanut allergy", "no pork", "vegetarian")</p>
+      <textarea id="healthInput" placeholder="Type here... (you can leave this blank)"></textarea>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button id="confirmHealth">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chat UI -->
+  <div class="chat-card" id="chatSection" aria-label="Chat interface">
+    <div class="header">
+      <div class="brand-dot" aria-hidden="true"></div>
+      <div>
+        <div class="title">YourGlucode </div>
+      </div>
+    </div>
+
+    <div class="messages" id="messages" aria-live="polite"></div>
+
+
+    <div class="composer">
+      <textarea id="input" placeholder="Type a message... (try one of the sample prompts)"></textarea>
+      <button id="send">Send</button>
+    </div>
+  </div>
+
+  <script>
+    // simple html escape for inserting user text safely
+    function escapeHtml(s = '') {
+      return String(s)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+
+    // DOM refs
+    const loginBtn = document.getElementById('loginBtn');
+    const loginCard = document.getElementById('loginCard');
+    const chatSection = document.getElementById('chatSection');
+    const healthModal = document.getElementById('healthModal');
+    const confirmHealth = document.getElementById('confirmHealth');
+    const healthInputEl = document.getElementById('healthInput');
+    const messagesEl = document.getElementById('messages');
+    const inputEl = document.getElementById('input');
+    const sendBtn = document.getElementById('send');
+
+    // store health info and username in-memory (session)
+    let session = {
+      username: '',
+      healthNotes: ''
+    };
+
+    // Login click: require both fields (mock)
+    loginBtn.addEventListener('click', () => {
+      const user = document.getElementById('username').value.trim();
+      const pass = document.getElementById('password').value.trim();
+      if (!user || !pass) {
+        alert('Please enter both username and password (mock).');
+        return;
+      }
+      session.username = user;
+      // hide login and show modal
+      loginCard.style.display = 'none';
+      healthModal.style.display = 'flex';
+      // focus health input for quick typing
+      setTimeout(() => healthInputEl.focus(), 120);
+    });
+
+    // Confirm health notes: store and show chat
+    confirmHealth.addEventListener('click', () => {
+      const notes = healthInputEl.value.trim();
+      session.healthNotes = notes;
+      healthModal.style.display = 'none';
+      chatSection.style.display = 'grid';
+      // greeting incorporates username safely and warns about health notes if provided
+      if (session.healthNotes) {
+        appendMessage(
+          `Hello ${escapeHtml(session.username)} — thanks for the info. I noted: "${escapeHtml(session.healthNotes)}". I will tailor suggestions accordingly.`, 
+          'bot'
+        );
+      } else {
+        appendMessage(`Hello ${escapeHtml(session.username)} — no health concerns noted. You can still type any dietary constraints at any time.`, 'bot');
+      }
+      appendMessage('Try one of these sample prompts: \n• "I have 200php, I have peanut allergy, what should I have for lunch?"\n• "I just had a slight work out there\'s a convenience store nearby I\'m kinda peckish what should I eat?"', 'bot');
+    });
+
+    // append message helper (supports HTML inside message string)
+    function appendMessage(htmlText, who='bot') {
+      const div = document.createElement('div');
+      div.className = 'msg ' + (who === 'user' ? 'user' : 'bot');
+      div.innerHTML = htmlText;
+      messagesEl.appendChild(div);
+      const meta = document.createElement('div');
+      meta.className = 'meta';
+      meta.textContent = who === 'user' ? 'You' : 'Bot';
+      messagesEl.appendChild(meta);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    // detailed canned response builders (return safe HTML)
+    function buildLunchFor200PHP(hasPeanutAllergy) {
+      // elaborate, listed response with actionable items
+      const list = [
+        {
+          title: "Affordable cooked rice meals (₱60–₱120)",
+          detail: `Look for nearby carinderias (turo-turo) or fast-food rice meals: plain rice + one viand such as chicken adobo, pork menudo (if not allergic), or a fish option. These are filling, usually within ₱60–₱120. <strong>Allergy note:</strong> avoid items that may be cooked in peanut oil or have crushed nuts used as garnish.`
+        },
+        {
+          title: "Budget-friendly chain combos (₱100–₱200)",
+          detail: `Check value meals from local chains (e.g., Jollibee, Mang Inasal, Chowking). Options like chickenjoy (1 pc) with rice or rice bowl combos often fit your ₱200 budget. Ask staff if anything contains peanuts or is fried in shared oil.`
+        },
+        {
+          title: "Safe quick option: egg + veg + rice (~₱40–₱100)",
+          detail: `Buy eggs (boiled or fried), a small portion of stir-fried vegetables or a side salad, and rice. This gives protein + carbs + fiber and is cheap to assemble.`
+        },
+        {
+          title: "Convenience-store meal (₱70–₱180)",
+          detail: `Look for pre-packed onigiri, tuna/sardine sandwiches, or ready-to-eat grilled chicken boxes. Read labels for "may contain nuts" warnings.`
+        },
+        {
+          title: "What to avoid (important for peanut allergy)",
+          detail: `Avoid street snacks with crushed peanuts, satay-like items, peanut sauces, or desserts with nut toppings. When in doubt, ask: "May I confirm this does not contain peanuts or was not cooked in peanut oil?"`
+        },
+        {
+          title: "Quick shopping checklist (to spend ≤₱200)",
+          detail: `<ol>
+                    <li>Plain rice or rice meal — ₱20–₱50</li>
+                    <li>Main (chicken/fish/egg) — ₱40–₱120</li>
+                    <li>Vegetable side or fruit (banana/apple) — ₱10–₱40</li>
+                    <li>Water or cheap drink — ₱10–₱20</li>
+                   </ol>
+                   This keeps you within ₱200 comfortably.`
+        },
+        {
+          title: "Simple 5-minute recipe if you can cook",
+          detail: `<strong>Egg & tomato fried rice:</strong> scramble 1–2 eggs, sauté diced tomatoes with a little garlic, add leftover rice, season with soy sauce (optional). Serve with sliced cucumber. Cheap, fast, and peanut-free if you avoid peanut oil.`
+        }
+      ];
+
+      // produce HTML
+      let html = `<p>I’ll tailor suggestions for a ₱200 budget${hasPeanutAllergy ? " with peanut allergy in mind" : ""}. Here are practical options ranked by convenience and cost:</p>`;
+      html += '<ol>';
+      for (const item of list) {
+        html += `<li><strong>${escapeHtml(item.title)}</strong><div style="margin-top:6px;color:var(--muted);">${item.detail}</div></li>`;
+      }
+      html += '</ol>';
+      html += `<p style="margin-top:10px;font-size:13px;color:var(--muted)"><strong>Safe-practice tip:</strong> When buying cooked food, verbally confirm with staff that the item does not contain peanuts and was not fried in peanut oil; if unsure, choose plain grilled or steamed options.</p>`;
+      return html;
+    }
+
+    function buildPostWorkoutSnack(convenienceNearby, healthNotes) {
+      // generate list tailored to light workout recovery and convenience-store context
+      const hasPeanutAllergy = /peanut|nut/i.test(healthNotes || '');
+      const items = [
+        {
+          title: "Priority: Hydration",
+          detail: `Drink water first — 250–500 ml. If you sweated a lot and have access to electrolyte drinks (or coconut water), those are helpful for quick rehydration. Avoid sugary sodas if possible.`
+        },
+        {
+          title: "Fast protein + carbs picks (grab-and-go)",
+          detail: `Options at convenience stores: yogurt (low-sugar), hard-boiled eggs (if available), canned tuna on crackers, or a protein bar (check ingredient label). These support muscle recovery without being heavy. ${hasPeanutAllergy ? '<strong>Allergy note:</strong> read labels — many bars contain nuts.' : ''}`
+        },
+        {
+          title: "Light sandwich/wrap choices",
+          detail: `A turkey or tuna sandwich, or a chicken wrap, provides a good balance of carbs and protein. Skip mayonnaise-heavy options if you feel queasy after exercise.`
+        },
+        {
+          title: "Quick fruit + dairy combo",
+          detail: `A banana + small yoghurt is ideal: banana replenishes glycogen (carbs) and yogurt offers protein and probiotics. Easy to carry and gentle on stomach.`
+        },
+        {
+          title: "What to avoid right after a workout",
+          detail: `Avoid large greasy meals, deep-fried snacks, and high-sugar pastries — they can slow recovery and feel heavy.`
+        },
+        {
+          title: "Suggested order if you’re peckish and in a hurry",
+          detail: `<ol>
+                    <li>Drink water</li>
+                    <li>Grab a banana or fruit</li>
+                    <li>Grab a protein source (yogurt, tuna, boiled egg)</li>
+                    <li>If still hungry, get a small sandwich or rice bowl</li>
+                   </ol>`
+        },
+        {
+          title: "Convenience-store quick combos (examples)",
+          detail: `• Banana + small yogurt + bottled water<br>• Tuna sachet + crackers + sports drink<br>• Ready-to-eat chicken box (if available) — check preparation methods for allergens.`
+        }
+      ];
+
+      let html = `<p>Since you just finished a light workout${convenienceNearby ? " and a convenience store is available nearby" : ""}, prioritize hydration and easy-to-digest protein + carbs. Here are step-by-step, practical options:</p>`;
+      html += '<ol>';
+      for (const item of items) {
+        html += `<li><strong>${escapeHtml(item.title)}</strong><div style="margin-top:6px;color:var(--muted);">${item.detail}</div></li>`;
+      }
+      html += '</ol>';
+      html += `<p style="margin-top:10px;font-size:13px;color:var(--muted)"><strong>Allergy / sensitivity reminder:</strong> ${hasPeanutAllergy ? 'You noted a peanut allergy — avoid mixed-nut snacks and bars; always read the label.' : 'If you have any food sensitivities, check labels and avoid suspect items.'}</p>`;
+      return html;
+    }
+
+    // core reply logic
+    function getCannedReplyHTML(userText) {
+      const cleaned = userText.toLowerCase();
+      const notes = session.healthNotes || '';
+      const hasPeanutAllergy = /peanut|peanut allergy|peanut-allergy|nuts/i.test(notes) || /peanut/i.test(cleaned);
+
+      // sample prompt 1: "I have 200php, i have peanut allergy, what should i have for lunch?"
+      if (cleaned.includes('200php') || (cleaned.includes('200') && cleaned.includes('php')) ) {
+        return buildLunchFor200PHP(hasPeanutAllergy);
+      }
+
+      // sample prompt 2: workout + convenience
+      if (cleaned.includes('workout') || cleaned.includes('convenience') || cleaned.includes('peckish') || cleaned.includes('slight work')) {
+        // assume convenienceNearby true if user mentions convenience store; else set based on text
+        const convenienceNearby = cleaned.includes('convenience') || cleaned.includes('store') || cleaned.includes('7-eleven') || cleaned.includes('conbini');
+        return buildPostWorkoutSnack(convenienceNearby, notes);
+      }
+
+      // help or fallback
+      if (cleaned.includes('help')) {
+        return `<p>Try one of the sample prompts I understand:</p>
+                <ol>
+                  <li><em>I have 200php, I have peanut allergy, what should I have for lunch?</em></li>
+                  <li><em>I just had a slight workout there's a convenience store nearby I'm kinda peckish what should I eat?</em></li>
+                </ol>
+                <p style="color:var(--muted)">Tip: include your budget and any allergies for tailored answers.</p>`;
+      }
+
+      // default fallback
+      return `<p>prompt unknown</p>`;
+    }
+
+    // send message
+    function sendMessage() {
+      const text = inputEl.value.trim();
+      if (!text) return;
+      // show user message (escape)
+      appendMessage(escapeHtml(text), 'user');
+      inputEl.value = '';
+      // simulate typing delay
+      setTimeout(() => {
+        const replyHTML = getCannedReplyHTML(text);
+        appendMessage(replyHTML, 'bot');
+      }, 420);
+    }
+
+    // keyboard and button events
+    inputEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+    sendBtn.addEventListener('click', sendMessage);
+
+    // expose session to console for testing (optional)
+    window._session = session;
+
+    // small accessibility: focus username field on load
+    document.getElementById('username').focus();
+  </script>
+</body>
+</html>
